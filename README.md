@@ -1,116 +1,75 @@
-# Home Assistant Integration for Grand Meyer SMM-9000
+# Grand Meyer SMM-9000 for Home Assistant
 
-Home Assistant integration for controlling Grand Meyer SMM-9000 snow melting system.
+**Local Home Assistant integration for Grand Meyer SMM-9000 snow-melting systems.**
 
-## ✅ Status
+Connects to the controller over its local WebSocket interface and exposes device zones and sensor information as Home Assistant entities.
 
-**Integration is fully ready for use!**
+[Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
-All API methods have been found, tested, and implemented:
-- ✅ Device connection via WebSocket
-- ✅ Authentication
-- ✅ Zone information retrieval
-- ✅ Zone control (on/off)
-- ✅ Sensor values (temperature, precipitation)
-
-## 🚀 Installation
-
-### Via HACS (Recommended)
-
-If the integration is added to a Git repository:
-
-1. Install **HACS** (if not already installed): https://hacs.xyz
-2. In HACS → **Integrations** → **Custom repositories**
-3. Add your repository URL:
-   - Repository: `https://github.com/your-username/ha-smm-9000`
-   - Category: **Integration**
-4. Find **Grand Meyer SMM-9000** and install
-5. Restart Home Assistant
-6. Add the integration via **Settings → Devices & Services**
-
-### Manual Installation
-
-#### Quick Installation:
-
-1. **Copy the folder** `custom_components/smm_9000` to the `custom_components` directory of your Home Assistant:
-   
-   **For Home Assistant OS/Container:**
-   ```bash
-   # Via SSH
-   scp -r custom_components/smm_9000 root@your-ha-ip:/config/custom_components/
-   
-   # Or via Samba (Windows Network)
-   # Copy to \\homeassistant\config\custom_components\
-   ```
-   
-   **For Home Assistant Core:**
-   ```bash
-   cp -r custom_components/smm_9000 ~/.homeassistant/custom_components/
-   ```
-
-2. **Restart Home Assistant** (required!)
-
-3. Go to **Settings → Devices & Services → Add Integration**
-
-4. Find **"Grand Meyer SMM-9000"** in the list and click
-
-5. Enter parameters:
-   - **Device IP address** (e.g., `192.168.1.166`)
-   - **Password** (e.g., `12345678`)
-
-6. Click **Submit**
-
-Done! Zones will appear as switches in Home Assistant, and sensors will appear as sensor entities.
-
-## Configuration
-
-To configure the integration, you will need:
-- **Device IP address** (e.g., 192.168.1.166)
-- **Password** for authentication (default: 12345678)
+**Stack:** Python, Home Assistant, WebSockets, local polling.
 
 ## Features
 
-- **Zone control** via switches
-- **Automatic discovery** of all device zones
-- **Real-time state updates** via WebSocket
-- **Sensor values** for temperature and precipitation
-- **Home Assistant automation support**
+- Controller authentication and zone discovery.
+- Switch entities for zone control.
+- Temperature and precipitation sensor entities.
+- Device data updates and Home Assistant automation support.
 
-## API Methods
+## Requirements
 
-### Working Methods
+- A Grand Meyer SMM-9000 controller reachable from your Home Assistant instance.
+- Home Assistant (HACS metadata specifies version 2023.1.0 or later).
+- Your controller's network address and authentication password.
 
-1. **LOGIN_USER** - Authentication (returns sess_id)
-2. **DEFAULTS_GET** - Get basic information
-3. **HOME_DATA_GET** - Get zone and sensor data
-4. **HOME_DATA_SET** - Control zones
-5. **ZONES_DATA_SET** - Alternative zone control method
+## Installation
 
-## Development
+### HACS (custom repository)
 
-The integration uses:
-- `websockets` for WebSocket connections
-- Data Update Coordinator for data update management
-- Switch entities for zone control
-- Sensor entities for sensor values
+1. Install [HACS](https://hacs.xyz/) if needed.
+2. In HACS, open **Integrations → Custom repositories**.
+3. Add `https://github.com/satsura/ha-smm-9000` using category **Integration**.
+4. Install **Grand Meyer SMM-9000** and restart Home Assistant.
+5. Go to **Settings → Devices & Services → Add Integration**, then select Grand Meyer SMM-9000.
 
-## Project Structure
+### Manual installation
 
-```
-ha-smm-9000/
-├── custom_components/
-│   └── smm_9000/          # Home Assistant integration code
-├── README.md              # This file
-└── hacs.json              # HACS metadata
+Copy `custom_components/smm_9000` from this repository into the `custom_components` directory inside your Home Assistant configuration directory, then restart Home Assistant.
+
+For example, on a Home Assistant Core installation:
+
+```sh
+cp -r custom_components/smm_9000 ~/.homeassistant/custom_components/
 ```
 
-## Support
+## Configuration
 
-If you encounter issues:
-1. Check Home Assistant logs
-2. Ensure the device is accessible on the network
-3. Verify the IP address and password are correct
+Enter your controller's local IP address and current device password in the Home Assistant configuration flow. The discovered zones and sensors should appear as Home Assistant entities.
+
+Use a unique password where supported by the device. Keep the controller and Home Assistant administration interfaces on a trusted network.
+
+## Architecture
+
+The integration uses `websockets`, Home Assistant's Data Update Coordinator, switch entities and sensor entities.
+
+```text
+custom_components/smm_9000/  # integration implementation
+hacs.json                  # HACS metadata
+README.md                  # documentation
+```
+
+The controller interface includes methods for authentication, device information, zone/sensor retrieval and control.
+
+## Troubleshooting
+
+- Confirm the controller is reachable from the Home Assistant host.
+- Verify the current IP address and password.
+- Check Home Assistant logs for connection or integration errors.
+- Restart Home Assistant after a manual installation.
+
+## Compatibility and limitations
+
+This is an independent integration. Behavior depends on hardware and firmware compatibility. Test automations and safety-critical heating controls carefully on your own controller; do not treat this integration as a substitute for the manufacturer's safeguards. Hardware tests were not rerun during this documentation update.
 
 ## License
 
-MIT
+MIT, as stated in the original project documentation.
